@@ -8,7 +8,7 @@ public class Arena {
 
         Player attacker=Alice.getHealth()< bob.getHealth()?Alice:bob;
         Player defender=Alice.getHealth()> bob.getHealth()?Alice:bob;
-        boolean changetheAttacker=true;
+        boolean changetheAttacker=false;
 
         while(Alice.isAlive() && bob.isAlive())
         {
@@ -16,8 +16,22 @@ public class Arena {
             int defenderRoll=roll.getRandom();
             if(changetheAttacker)
             {
-                Player temp=
+                Player temp=attacker;
+                attacker=defender;
+                defender=temp;
+
             }
+
+            int totalDamage=attacker.getattackdamage(attackRoll);
+            int totaldefend=defender.getattackdamage(defenderRoll);
+            int  netdamanetoDefender=Math.max(0,totalDamage-totaldefend);
+            defender.totalDamage(netdamanetoDefender);
+            if(!defender.isAlive())
+            {
+                System.out.println(attacker.getName()+" win !! ");
+                break;
+            }
+
 
         }
 

@@ -29,7 +29,7 @@ public class Player {
     {
         this.health=Math.max(0,this.health-damage);
     }
-    public int attackdamage(int rollfaceNumber)
+    public int getattackdamage(int rollfaceNumber)
     {
         return this.health*rollfaceNumber;
     }
