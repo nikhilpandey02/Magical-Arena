@@ -7,6 +7,13 @@ public class Player {
     private int strength;
     private int attack;
 
+    public Player(String name,int health,int strength,int attack)
+    {
+        this.name=name;
+        this.health=health;
+        this.strength=strength;
+        this.attack=attack;
+    }
 
     public String getName() {
         return name;
@@ -31,7 +38,12 @@ public class Player {
     }
     public int getattackdamage(int rollfaceNumber)
     {
-        return this.health*rollfaceNumber;
+        return this.attack*rollfaceNumber;
+    }
+
+    public int getdefendStrength(int rollfaceNumber)
+    {
+        return this.strength*rollfaceNumber;
     }
 
 

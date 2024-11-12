@@ -23,17 +23,22 @@ public class Arena {
             }
 
             int totalDamage=attacker.getattackdamage(attackRoll);
-            int totaldefend=defender.getattackdamage(defenderRoll);
+
+            int totaldefend=defender.getdefendStrength(defenderRoll);
+
             int  netdamanetoDefender=Math.max(0,totalDamage-totaldefend);
             defender.totalDamage(netdamanetoDefender);
             if(!defender.isAlive())
             {
-                System.out.println(attacker.getName()+" win !! ");
+                System.out.println(attacker.getName()+" player win !! ");
                 break;
             }
+            changetheAttacker=true;
 
 
         }
+        String defeat=attacker.isAlive()?defender.getName():attacker.getName();
+        System.out.println(defeat +" player defeat !!");
 
     }
 
