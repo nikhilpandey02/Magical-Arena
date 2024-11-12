@@ -21,13 +21,19 @@ public class Arena {
                 defender=temp;
 
             }
-
+//            System.out.println(attacker.getName()+" "+attacker.getHealth()+" "+attackRoll);
+//            System.out.println(defender.getName()+" "+defender.getHealth()+" "+defenderRoll);
             int totalDamage=attacker.getattackdamage(attackRoll);
 
             int totaldefend=defender.getdefendStrength(defenderRoll);
 
-            int  netdamanetoDefender=Math.max(0,totalDamage-totaldefend);
-            defender.totalDamage(netdamanetoDefender);
+            int  netdamagetoDefender=Math.max(0,totalDamage-totaldefend);
+            System.out.println(attacker.getName()+" "+attacker.getHealth()+" "+attackRoll+" "+totalDamage+" "+netdamagetoDefender);
+            System.out.println(defender.getName()+" "+defender.getHealth()+" "+defenderRoll+" "+totaldefend+" "+netdamagetoDefender);
+            defender.setDamage(netdamagetoDefender);
+
+//            System.out.println(defender.getHealth());
+//            System.out.println(attacker.getHealth());
             if(!defender.isAlive())
             {
                 System.out.println(attacker.getName()+" player win !! ");

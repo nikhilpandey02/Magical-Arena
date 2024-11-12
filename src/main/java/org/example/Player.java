@@ -32,9 +32,11 @@ public class Player {
         return this.health>0;
     }
 
-    public void totalDamage(int damage)
+    public void setDamage(int damage)
     {
-        this.health=Math.max(0,this.health-damage);
+        //System.out.println(this.name + " takes " + damage + " damage."); // Debug
+        this.health = Math.max(0, this.health - damage);
+       // System.out.println(this.name + "'s health is now " + this.health);
     }
     public int getattackdamage(int rollfaceNumber)
     {
