@@ -4,7 +4,9 @@ public class Player {
 
     private String name;
     private  int health;
+    private int strength;
     private int attack;
+
 
     public String getName() {
         return name;
@@ -14,19 +16,24 @@ public class Player {
         return attack;
     }
 
-    public void setAttack(int attack) {
-        this.attack = attack;
-    }
-
     public int getHealth() {
         return health;
     }
 
-    public void setHealth(int health) {
-        this.health = health;
+    public boolean isAlive()
+    {
+        return this.health>0;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void totalDamage(int damage)
+    {
+        this.health=Math.max(0,this.health-damage);
     }
+    public int attackdamage(int rollfaceNumber)
+    {
+        return this.health*rollfaceNumber;
+    }
+
+
+
 }
